@@ -21,6 +21,15 @@ public class Equipo {
         // this.plantilla = plantilla;
     }
 
+    public Equipo(String nombre, int presupuesto, int puntos) {
+        this.nombre = nombre;
+        // this.puntos = 0;
+        this.presupuesto = presupuesto;
+        this.plantilla = new ArrayList<>();
+        this.puntos = puntos;
+        // this.plantilla = plantilla;
+    }
+
     public Equipo(String nombre, int presupuesto, ArrayList<Jugador> plantilla) {
         this.nombre = nombre;
         // this.puntos = 0;
@@ -53,8 +62,7 @@ public class Equipo {
     }
 
     public void mostrarDatos(){
-        System.out.println("nombre = " + nombre);
-        System.out.println("presupuesto = " + presupuesto);
+        System.out.println("nombre = " + nombre+" presupuesto = " + presupuesto + " puntos= "+puntos);
     }
 
     public void mostrarPlantilla(){
