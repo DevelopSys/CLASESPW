@@ -30,9 +30,10 @@ public class Equipo {
         }
         calidad /= plantilla.size();
     }
-    public void venderJugador(int id){
 
+    public Jugador venderJugador(int id) {
 
+        Jugador jugador = buscarJugador(id);
         /*for ( Jugador item : plantilla ) {
             if (item.getId() == id){
                 presupuesto += item.getPrecio();
@@ -55,19 +56,24 @@ public class Equipo {
             System.out.println("No esta en la plantilla");
         }
          */
-        System.out.println( borrado ? "Borrado correctamente" : "No se encuentra" );
+        System.out.println(borrado ? "Borrado correctamente" : "No se encuentra");
+        return jugador;
 
     }
-    public void ficharJugador(Jugador jugador) {
-        if (presupuesto > jugador.getPrecio() && plantilla.size()<3 ) {
+
+    public boolean ficharJugador(Jugador jugador) {
+        if (presupuesto > jugador.getPrecio() && plantilla.size() < 3) {
             this.presupuesto -= jugador.getPrecio();
             this.plantilla.add(jugador);
             System.out.println("Fichado!!");
-        } else {
-            System.out.println("No tienes suficiente fichas / dinero");
+            return true;
         }
+        System.out.println("No tienes suficiente fichas / dinero");
+        return false;
+
 
     }
+
     public void mostrarJugadoresEstrella() {
         for (Jugador item : plantilla) {
             if (item.isEstrella()) {
@@ -75,6 +81,7 @@ public class Equipo {
             }
         }
     }
+
     public void mostrarJugadores() {
         for (Jugador item : plantilla) {
             System.out.println("Mostrando datos de " + item.getNombre());
@@ -82,19 +89,17 @@ public class Equipo {
         }
     }
 
-    private Jugador buscarJugador(int id){
-        for (Jugador item: plantilla) {
-            if(item.getId() == id)
+    private Jugador buscarJugador(int id) {
+        for (Jugador item : plantilla) {
+            if (item.getId() == id)
                 return item;
         }
         return null;
     }
 
 
-
     public void mostrarDatos() {
-        System.out.println("nombre = " + nombre);
-        System.out.println("presupuesto = " + presupuesto);
+        System.out.println("nombre = " + nombre + " presupuesto = " + presupuesto + " puntos = " + puntos);
     }
 
     public String getNombre() {

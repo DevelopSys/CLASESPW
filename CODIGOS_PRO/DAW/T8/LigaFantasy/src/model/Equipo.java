@@ -38,43 +38,50 @@ public class Equipo {
     }
 
     // fichar jugadores
-    public void ficharJugador(Jugador jugador) {
+    public boolean ficharJugador(Jugador jugador) {
         // no mas de 3 jugadores por plantilla
         // presupuesto suficiente
         if (plantilla.size() < 3 && presupuesto >= jugador.getPrecio()) {
             this.plantilla.add(jugador);
             presupuesto -= jugador.getPrecio();
             System.out.println("Jugador fichado!!!");
-        } else {
-            System.out.println("No se puede dar el fichaje");
+            return true;
         }
+        System.out.println("No se puede dar el fichaje");
+        return false;
     }
-    public void venderJugador(int id){
+
+    public Jugador venderJugador(int id) {
         // buscar!
         Jugador jugador = buscarJugador(id);
-        if(jugador!=null){
+        if (jugador != null) {
             presupuesto += jugador.getPrecio();
             plantilla.remove(jugador);
-            System.out.printf("%s vendido correctamente",jugador.getNombre());
-        } else {
-            System.out.println("No se puede vender, no esta en plantilla");
+            System.out.printf("%s vendido correctamente", jugador.getNombre());
+            return jugador;
         }
+        System.out.println("No se puede vender, no esta en plantilla");
+        return null;
     }
 
-    public void mostrarDatos(){
-        System.out.println("nombre = " + nombre+" presupuesto = " + presupuesto + " puntos= "+puntos);
-    }
-
-    public void mostrarPlantilla(){
-        System.out.println("Mostrando la plantilla del "+nombre);
+    public void mostrarDatos() {
+        System.out.println("nombre = " + nombre + " presupuesto = " + presupuesto + " puntos= " + puntos);
+        /*System.out.println("Mostrando plantilla");
         for (Jugador item: plantilla) {
+            item.mostrarDatos();;
+        }*/
+    }
+
+    public void mostrarPlantilla() {
+        System.out.println("Mostrando la plantilla del " + nombre);
+        for (Jugador item : plantilla) {
             item.mostrarDatos();
         }
     }
 
-    private Jugador buscarJugador(int id){
-        for (Jugador item: plantilla) {
-            if(item.getId() == id)
+    private Jugador buscarJugador(int id) {
+        for (Jugador item : plantilla) {
+            if (item.getId() == id)
                 return item;
         }
         return null;

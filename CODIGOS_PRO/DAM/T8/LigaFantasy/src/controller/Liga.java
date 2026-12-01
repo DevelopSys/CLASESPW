@@ -6,6 +6,7 @@ import model.Jugador;
 import model.Partido;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 
 public class Liga {
@@ -20,7 +21,7 @@ public class Liga {
      */
     private String nombre;
     private ArrayList<Equipo> equipos;
-    private ArrayList<Jugador> jugadores;
+    private ArrayList<Jugador> jugadoresMercado;
     private Equipo campeon;
     private ArrayList<Partido> partidos;
 
@@ -28,7 +29,7 @@ public class Liga {
     public Liga(String nombre){
         this.nombre = nombre;
         this.partidos = new ArrayList<>();
-        this.jugadores = new ArrayList<>();
+        this.jugadoresMercado = new ArrayList<>();
         this.equipos = new ArrayList<>();
         /*
         equipos = null
@@ -38,23 +39,122 @@ public class Liga {
          */
     }
 
-    // this.equipos.add(new Equipo("RM",1000000))
 
     // TODO
     /*
-    inscribir equipo
-    inscribir jugador
-    fichar jugador
     realizar calendario -> 4equipos [A,B,C,D]  [B,A,D,C]
-    a-b
-    a-c
-    a-d
+    d-c
+    d-b
+    d-a
 
-    b-c
-    b-d
+    c-b
+    c-a
 
-    c-d
+    b-a
      */
+    public void comenzarCompeticion(){
+        for (int i = 0; i < equipos.size()-1; i++) {
+            Equipo local = equipos.get(i);
+            for (int j = i+1; j <equipos.size() ; j++) {
+                Equipo visitante = equipos.get(j);
+                Partido partido = new Partido(local, visitante);
+                // partido.mostrarDatos();
+                partidos.add(partido);
+            }
+        }
+
+        for (int i = equipos.size()-1; i > 0; i--) {
+            Equipo local = equipos.get(i);
+            for (int j = i-1; j >=0 ; j--) {
+                Equipo visitante = equipos.get(j);
+                Partido partido = new Partido(local, visitante);
+                // partido.mostrarDatos();
+                partidos.add(partido);
+            }
+        }
+
+        Collections.shuffle(partidos);
+        for (Partido item: partidos) {
+            item.disputar();
+        }
+
+        // TODO
+        // mostrar la clasificacion (ordenar por puntos) y el ganador (el mas puntos tiene) -> sort
+        // equipos.sort();
+    }
+
+    public void ficharJugador(String nombre, int id){
+        Equipo equipo = buscarEquipo(nombre);
+        Jugador jugador = buscarJugador(id);
+        if(equipo != null && jugador != null){
+            // ficha
+            if(equipo.ficharJugador(jugador)){
+                jugadoresMercado.remove(jugador);
+            }
+        } else {
+            System.out.println("Fallo en el proceso");
+        }
+    }
+
+    public void venderJugador(int id, String nombre){
+        Equipo equipo = buscarEquipo(nombre);
+        if(equipo!=null){
+            Jugador jugadorVendido = equipo.venderJugador(id);
+            if(jugadorVendido != null){
+                jugadoresMercado.add(jugadorVendido);
+            }
+        }
+    }
+
+    public void inscribirEquipo(Equipo equipo){
+        // restriccion de nombre
+        if(buscarEquipo(equipo.getNombre())==null){
+            equipos.add(equipo);
+            System.out.println("Añadido correctamente");
+        }else {
+            System.out.println("No se puede añadir");
+        }
+    }
+
+    public void mostrarEquipos(){
+        for (Equipo item: equipos) {
+            item.mostrarDatos();
+        }
+    }
+
+    public void registrarJugadorMercado(Jugador jugador){
+        // restriccion por id
+        if(buscarJugador(jugador.getId())== null){
+            jugadoresMercado.add(jugador);
+            System.out.println("Jugador agregado a mercado");
+        } else {
+            System.out.println("Fallo en sistema");
+        }
+    }
+
+    public void mostrarMercado(){
+        System.out.println("Los jugadores del mercado son: ");
+        for (Jugador item: jugadoresMercado) {
+            item.mostrarDatos();
+        }
+    }
+
+    private Equipo buscarEquipo(String nombre){
+        for (Equipo item: equipos) {
+            if(item.getNombre().equalsIgnoreCase(nombre)){
+                return item;
+            }
+        }
+        return null;
+    }
+    private Jugador buscarJugador(int id){
+        for (Jugador item: jugadoresMercado) {
+            if(item.getId() == id){
+                return item;
+            }
+        }
+        return null;
+    }
 
     public String getNombre() {
         return nombre;
@@ -73,11 +173,11 @@ public class Liga {
     }
 
     public ArrayList<Jugador> getJugadores() {
-        return jugadores;
+        return jugadoresMercado;
     }
 
     public void setJugadores(ArrayList<Jugador> jugadores) {
-        this.jugadores = jugadores;
+        this.jugadoresMercado = jugadores;
     }
 
     public Equipo getCampeon() {

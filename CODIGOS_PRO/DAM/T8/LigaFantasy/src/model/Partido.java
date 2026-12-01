@@ -13,13 +13,22 @@ public class Partido {
     }
 
     public void disputar(){
-        // TODO
-        // cada vez que se juega un partido
-        // random (0-3) -> a cada equipo
-        // eL: 3 eV: 2 -> eL + 3puntos
-        // eL: 2 eV: 3 -> eV + 3puntos
-        // eL: 2 eV: 2 -> eV / eL + 1puntos
+        golesLocal = (int) (Math.random()*4); // 0-3
+        golesVisitante = (int) (Math.random()*4); // 0-3
+        // System.out.printf("%s %d vs %s %d%n",equipoLocal.getNombre(), golesLocal, equipoVisitante.getNombre(), golesVisitante);
 
+        if(golesLocal>golesVisitante){
+            equipoLocal.setPuntos(equipoLocal.getPuntos()+3);
+        } else if(golesVisitante>golesLocal){
+            equipoVisitante.setPuntos(equipoVisitante.getPuntos()+3);
+        } else {
+            equipoLocal.setPuntos(equipoLocal.getPuntos()+1);
+            equipoVisitante.setPuntos(equipoVisitante.getPuntos()+1);
+        }
+    }
+
+    public void mostrarDatos(){
+        System.out.printf("%s vs %s%n",equipoLocal.getNombre(), equipoVisitante.getNombre());
     }
 
     public Equipo getEquipoLocal() {
