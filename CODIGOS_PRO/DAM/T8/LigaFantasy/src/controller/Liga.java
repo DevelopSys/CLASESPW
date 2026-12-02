@@ -7,6 +7,7 @@ import model.Partido;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 
 
 public class Liga {
@@ -39,19 +40,6 @@ public class Liga {
          */
     }
 
-
-    // TODO
-    /*
-    realizar calendario -> 4equipos [A,B,C,D]  [B,A,D,C]
-    d-c
-    d-b
-    d-a
-
-    c-b
-    c-a
-
-    b-a
-     */
     public void comenzarCompeticion(){
         for (int i = 0; i < equipos.size()-1; i++) {
             Equipo local = equipos.get(i);
@@ -78,9 +66,17 @@ public class Liga {
             item.disputar();
         }
 
-        // TODO
-        // mostrar la clasificacion (ordenar por puntos) y el ganador (el mas puntos tiene) -> sort
-        // equipos.sort();
+        equipos.sort(new Comparator<Equipo>() {
+            @Override
+            public int compare(Equipo o1, Equipo o2) {
+                if(o1.getPuntos()>o2.getPuntos())
+                    return -1;
+                else if (o1.getPuntos()<o2.getPuntos())
+                    return 1;
+                return 0;
+            }
+        });
+
     }
 
     public void ficharJugador(String nombre, int id){

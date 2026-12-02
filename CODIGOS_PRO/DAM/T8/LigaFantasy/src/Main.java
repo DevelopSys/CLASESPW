@@ -12,14 +12,8 @@ public class Main {
 
         int id = 0;
         ArrayList<Jugador> lista = new ArrayList<>();
-
-
-
-
         final String[] posiciones = new String[]{"POR", "DEF", "MED", "DEL"};
         Liga liga = new Liga("BBVA");
-
-
         liga.inscribirEquipo(new Equipo("Real Madrid",900000));
         liga.inscribirEquipo(new Equipo("Barsa",900000));
         liga.inscribirEquipo(new Equipo("Atleti",900000));
