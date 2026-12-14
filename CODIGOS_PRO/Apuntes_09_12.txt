@@ -1,0 +1,56 @@
+lista.stream().filter(item->item%2==0).foreach(System.out::println)
+nombres.stream().filter(item->item.length > 4)
+			.map(String::upperCase)
+			.sort()
+			.foreach(System.out::println))
+
+productos.stream.filter(item-> item.getPrecio<100 && producto.isDisponible())
+				.sort(Comparator.intComparator(Producto::getPrecio))
+				.foreach(item -> sout(item.getNombre + " "+item.getPrecio))	
+				
+				.foreach(Producto::mostraDatos))
+
+estudiantes.stream.filter(item-> item.getNota >=5).toList.size
+estudiantes.stream.mapToDouble(Alumno.getNota).aveage.toDouble
+
+estudiantes.stream.max(Alumno.getNota).getNombre()
+estudiantes.stream.max(Alumno.getNota).getNota()
+
+Stream<Empleado> listaVentas = empleados.stream.filter(item->item.getDepartamento.equalIgnoreCase("ventas"))
+Stream<Empleado> listaDesarrollo = empleados.stream.filter(item->item.getDepartamento.equalIgnoreCase("desarrollo"))
+Stream<Empleado> listaDiseño = empleados.stream.filter(item->item.getDepartamento.equalIgnoreCase("diseño"))
+
+listaVentas.foreach(Empleado::mostraDatos)
+listaVentas.mapToDouble(Empleado::getSalario).avegare.toDouble
+
+
+for (int i = 1; i < 1; i++) {
+ System.out.println(i);
+}
+
+while(false){
+	
+}
+
+do {
+	
+} while(false)
+
+int[] numeros = {4, 8, 12, 16};
+
+Ana Marta
+0	1 	 
+
+
+2, 5, 8, 11, 14
+
+8, 11, 14 -> count
+
+Ana Luis Marta
+
+ANA LUIS MARTA
+
+Array -> estatico basados en posiciones
+List: ArrayList -> dinamico basados en posiciones [Ana, Luis, Marcos]
+Map: HashMap -> dinamico basados en claves [Ana, Luis, Marcos]
+											123, 234,  345

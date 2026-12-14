@@ -1,0 +1,79 @@
+Array -> positivo
+			almacenamiento conjunto
+			acceso muy sencillo -> indexado
+		 negativo
+		 	tamaño fijo
+
+		 			
+List (interfaz) -> ArrayList -> positivo
+									dinamico
+									metodos -> funcionalidad, informacion
+									no puedo guardar primitivos
+									stream -> funciones que gestionan acciones sobre copia de un list
+										lista.filter()
+										lista.mapToXXXX
+										lista.map()
+										lista.anyMatch
+										lista.sort
+									facil recorrido -> indexado
+
+								negativo
+									malo para cantidad alta de datos -> asociacion a posiciones
+										malo en busquedas
+
+
+								Nombre, nExpediente, Correo, Telefono
+								E1, E3, E4	
+								0.  1.  2. 		
+								for (Estudiante item : lista)
+								{
+									if(item.getnEstudiante == nBuscado){
+										accion
+										return
+									}
+								}
+								return
+
+								lista.add(new Estudiante)
+								lista.remove(1)
+
+Map  (interfaz) -> HashMap
+
+	List -> 
+			E1, E2, E3, E4	
+			0.  1.  2.  4. 
+	Map -> 	E1, E2, E3, E4
+			K	K	K	K
+
+		Estudiante (Borja,Martin,32,1)
+		Coche -> matricula -> nBastidor
+
+		UNIQUE -> MAIL 
+		SELECT * FROM ESTUDIANTE WHERE MAIL = "aSasaS";
+
+			C1 -> 1234A
+			map.put("1234A",new Coche())
+			map.put("1234B",new Coche())
+
+			map.get("1234B") -> C2
+
+			map.remove("1234A")
+			map.remove("1234M") -> false
+
+			[C1, C2]
+			 Nº, Nº
+
+ 			[C2]
+			 Nº
+
+
+
+			positivo
+			 	gestion de datos -> busqueda -> jerarquizada
+			 	metodos -> funcionalidad, informacion
+				no puedo guardar primitivos
+			negativo
+				cantidad de datos -> key, value
+				dificil recorrido -> no indexado
+
+				{k:v, k:v} -> JSON -> API
