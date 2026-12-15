@@ -39,7 +39,7 @@ public class Main {
 
         // borrar
         if (lista.containsKey("1234B")){
-            lista.remove("1234B");
+            // lista.remove("1234B");
         } else {
             System.out.println("No esta ese bastidor");
         }
@@ -58,8 +58,29 @@ public class Main {
 
         System.out.println("El tamaño del mapa es "+lista.size());
 
+        // recorrer todos los elementos -> for?
 
+        /*for (int i = 0; i < lista.size(); i++) {
+            // lista.get(i);
+            System.out.println("Datos");
+        }*/
+        /*for (Coche coche: lista) {
 
+        }*/
+        // recorer las claves
+        /*for (String key : lista.keySet() ) {
+            // System.out.println(key);
+            Coche coche = lista.get(key);
+            coche.mostrarDatos();
+        }
+        // recorre los valores del mapa
+        for (Coche coche : lista.values()) {
+            coche.mostrarDatos();
+        }*/
+        // recorreo el par
+        for (Map.Entry<String, Coche> item: lista.entrySet()) {
+            item.getValue().mostrarDatos();
+        }
 
 
 
